@@ -535,14 +535,14 @@ depth:            8";
     #[test]
     fn parse_ignores_non_metric_lines() {
         let stdout = "\
-step 00042 (15.3%) | loss: 3.14159 | remaining: 250s
+step 00042 (15.3%) | loss: 1.23456 | remaining: 250s
 ---
 val_bpb:          0.997900
 some random text without numbers";
 
         let metrics = parse_key_value_metrics(stdout);
         assert!(metrics.contains_key("val_bpb"));
-        assert_eq!(metrics.get("loss"), Some(&3.14159));
+        assert_eq!(metrics.get("loss"), Some(&1.23456));
         assert!(!metrics.contains_key("remaining"));
     }
 

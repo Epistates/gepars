@@ -555,7 +555,7 @@ mod tests {
         );
         let p = proposal.unwrap();
         assert_eq!(p.tag, "reflective_mutation");
-        assert!(!p.parent_program_ids.is_empty());
+        assert_ne!(p.parent_program_ids, Vec::<usize>::new());
     }
 
     #[tokio::test]
