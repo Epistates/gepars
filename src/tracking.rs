@@ -240,6 +240,6 @@ mod tests {
         t.log_text("key", "val");
         t.finish();
         // No metrics should have been recorded.
-        assert!(t.recorded().is_empty());
+        assert_eq!(t.recorded(), Vec::new());
     }
 }

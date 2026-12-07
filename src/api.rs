@@ -512,7 +512,7 @@ mod tests {
         };
         let stop: Box<dyn StopCondition<usize>> = build_stop_condition(&cfg);
         // Should not panic; the safety valve is added automatically.
-        assert!(!stop.description().is_empty());
+        assert_ne!(stop.description(), "");
     }
 
     #[test]
